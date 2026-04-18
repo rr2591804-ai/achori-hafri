@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقع تعليمي مطور</title>
+
+<style>
+
+/* ===== شكل جديد كلياً (Glass + Modern) ===== */
+body{
+  margin:0;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color:white;
+
+  /* ===== خلفية تعلم ===== */
+  background:
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)),
+    url('https://images.unsplash.com/photo-1523580846011-d3a5bc25702b');
+
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  min-height:100vh;
+}
+
+/* ===== Header ===== */
+.header{
+  background:rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  padding:20px;
+  text-align:center;
+  font-size:30px;
+  font-weight:bold;
+  box-shadow:0 4px 12px rgba(0,0,0,0.5);
+}
+
+/* ===== Menu ===== */
+.nav{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+  padding:10px;
+}
+
+.nav a{
+  color:white;
+  text-decoration:none;
+  padding:12px 18px;
+  border-radius:10px;
+  transition:0.3s;
+  font-weight:bold;
+}
+
+.nav a:hover{
+  background:#00e5ff;
+  color:black;
+  transform:scale(1.05);
+}
+
+/* ===== Container ===== */
+.container{
+  padding:30px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:25px;
+  justify-content:center;
+}
+
+/* ===== Cards (Glass Effect) ===== */
+.card{
+  background:rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  color:white;
+  width:300px;
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.6);
+  transition:0.3s;
+  border:1px solid rgba(255,255,255,0.2);
+}
+
+.card:hover{
+  transform:translateY(-12px) scale(1.04);
+  box-shadow:0 12px 30px rgba(0,0,0,0.8);
+}
+
+.card h2{
+  color:#00e5ff;
+}
+
+/* ===== Button ===== */
+button{
+  padding:10px 16px;
+  border:none;
+  background:#00e5ff;
+  color:black;
+  border-radius:12px;
+  cursor:pointer;
+  margin:5px;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+button:hover{
+  background:white;
+  transform:scale(1.05);
+}
+
+/* ===== Table ===== */
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+  color:black;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+th{
+  background:#00e5ff;
+  color:black;
+}
+
+th, td{
+  padding:10px;
+  text-align:center;
+}
+
+/* ===== Footer ===== */
+footer{
+  background:rgba(0,0,0,0.8);
+  text-align:center;
+  padding:18px;
+  margin-top:30px;
+  font-weight:bold;
+}
+
+/* ===== Responsive ===== */
+@media(max-width:600px){
+  .card{
+    width:95%;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<span style="font-size:40px; font-weight:bold; color:#00e5ff; text-shadow:0 0 10px #00e5ff, 0 0 20px #00e5ff;">
+🎓 Learn Information Systems
+</span>
+<br>
+<span style="font-size:18px; color:#ffffff; opacity:0.9;">
+موقع تعليمي احترافي
+</span>
+</div>
+
+<div class="nav">
+<a href="#html">HTML</a>
+<a href="#css">CSS</a>
+<a href="#js">JavaScript</a>
+<a href="#settings">Settings</a>
+<a href="#about">About</a>
+</div>
+
+<div class="container">
+
+<div class="card" id="html">
+<h2>HTML</h2>
+<p>
+لغة تستخدم لإنشاء صفحات الويب.
+</p>
+
+<button onclick="openLesson('HTML')">
+ابدأ التعلم
+</button>
+
+</div>
+
+<div class="card" id="css">
+<h2>CSS</h2>
+<p>
+تستخدم لتنسيق وتصميم المواقع.
+</p>
+
+<button onclick="openLesson('CSS')">
+ابدأ التعلم
+</button>
+
+</div>
+
+<div class="card" id="js">
+<h2>JavaScript</h2>
+
+<button onclick="msg()">
+اضغط هنا
+</button>
+
+</div>
+
+<div class="card" id="settings">
+<h2>Settings ⚙️</h2>
+<p>
+تغيير لون الخلفية:
+</p>
+
+<button onclick="setColor('black')">
+لون أسود
+</button>
+
+<button onclick="setColor('white')">
+لون أبيض
+</button>
+
+<button onclick="setColor('#141e30')">
+لون افتراضي
+</button>
+
+</div>
+
+<div class="card" id="about">
+<h2>About</h2>
+<p>
+من صنع حفري اسلام و عشوري اشرف
+</p>
+</div>
+
+<div class="card">
+<h2>جدول معلومات</h2>
+
+<table>
+<tr>
+<th>الاسم</th>
+<th>المادة</th>
+<th>السنة</th>
+</tr>
+
+<tr>
+<td>تلميذ</td>
+<td>الإعلام الآلي</td>
+<td>2026</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<footer>
+<span style="font-size:18px; letter-spacing:1px;">
+✨ من صنع حفري اسلام و عشوري اشرف ✨
+</span>
+<br>
+<span style="font-size:14px; opacity:0.8;">
+All Rights Reserved 2026
+</span>
+</footer>
+
+<script>
+
+function msg(){
+  alert("مرحبا بك في الموقع المطور 🚀");
+}
+
+function setColor(color){
+  document.body.style.background=color;
+}
+
+function openLesson(name){
+  alert("بدء تعلم " + name);
+}
+
+</script>
+
+</body>
+</html>
